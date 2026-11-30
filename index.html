@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>محمد العمودي | صفحة تعريفية</title>
+  <meta name="description" content="محمد العمودي، طالب تقنية معلومات ومتدرب، مصمم ومونتير وصانع محتوى بالذكاء الاصطناعي.">
+
+  <!-- الخط: IBM Plex Sans Arabic (نسخة محلية داخل المشروع) -->
+  <link rel="stylesheet" href="fonts/fonts.css">
+
+  <!-- مكتبة Bootstrap (النسخة العربية RTL) + أيقونات Bootstrap، كلها من مجلد المشروع -->
+  <link rel="stylesheet" href="bootstrap/css/bootstrap.rtl.min.css">
+  <link rel="stylesheet" href="bootstrap-icons/bootstrap-icons.min.css">
+
+  <!-- ستايل الموقع -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- نطبّق الوضع (فاتح/ليلي) قبل ما تنرسم الصفحة عشان ما تومض -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("data-bs-theme", theme);
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ===================== شريط التنقل ===================== -->
+  <nav class="navbar navbar-expand-lg fixed-top site-nav" id="siteNav">
+    <div class="container">
+      <a class="navbar-brand brand" href="#home">محمد<span>.</span></a>
+      <div class="nav-tools order-lg-last">
+        <!-- زر التبديل بين الوضع الفاتح والليلي -->
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي" title="الوضع الليلي">
+          <i class="bi bi-moon-stars"></i>
+        </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks" aria-controls="navLinks" aria-expanded="false" aria-label="فتح القائمة">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+      <div class="collapse navbar-collapse" id="navLinks">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="#about">عنّي</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">مجالاتي</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tools">أدواتي</a></li>
+          <li class="nav-item"><a class="nav-link" href="#works">أعمالي</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hobbies">هواياتي</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">دراستي</a></li>
+        </ul>
+        <a class="btn-pill btn-grad nav-cta" href="#contact">تواصل معي</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================== الواجهة الأولى ===================== -->
+  <header class="hero dots" id="home">
+    <div class="container hero-inner">
+      <p class="eyebrow reveal"><span class="dot-live"></span> طالب تقنية معلومات · مصمم · صانع محتوى</p>
+      <h1 class="hero-title reveal" style="--d:.1s">أصمّم، أصوّر،<br><span class="grad-text">وأحكي بالصورة.</span></h1>
+      <p class="hero-sub reveal" style="--d:.2s">
+        أنا <strong>محمد العمودي</strong>، طالب تقنية معلومات ومتدرب، شغوف بالتصميم والمونتاج
+        وصناعة المحتوى بالذكاء الاصطناعي، وهاوٍ للتصوير والإخراج السينمائي.
+      </p>
+      <div class="hero-actions reveal" style="--d:.3s">
+        <a href="#about" class="btn-pill btn-grad">تعرّف عليّ <i class="bi bi-arrow-down-left"></i></a>
+        <a href="#contact" class="btn-pill btn-ghost">تواصل معي</a>
+      </div>
+
+      <!-- الملصقات المتحركة حول العنوان -->
+      <div class="stickers" aria-hidden="true">
+        <span class="sticker s-blue"   style="--r:-6deg; --x:8%;  --y:22%; --depth:18"><i class="bi bi-vector-pen"></i> جرافيك</span>
+        <span class="sticker s-violet" style="--r:5deg;  --x:84%; --y:24%; --depth:26"><i class="bi bi-film"></i> مونتاج</span>
+        <span class="sticker s-purple" style="--r:4deg;  --x:12%; --y:74%; --depth:22"><i class="bi bi-stars"></i> ذكاء اصطناعي</span>
+        <span class="sticker s-white"  style="--r:-4deg; --x:80%; --y:76%; --depth:14"><i class="bi bi-camera-reels"></i> تصوير سينمائي</span>
+        <span class="sticker s-white"  style="--r:3deg;  --x:3%;  --y:48%; --depth:30"><i class="bi bi-window-sidebar"></i> UI / UX</span>
+        <span class="sticker s-blue"   style="--r:-3deg; --x:90%; --y:50%; --depth:20"><i class="bi bi-camera"></i> إخراج</span>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-hint" aria-label="انزل للأسفل"><span></span></a>
+  </header>
+
+  <!-- ===================== شريط متحرك ===================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>تصميم جرافيك</span><i class="bi bi-asterisk"></i>
+      <span>مونتاج</span><i class="bi bi-asterisk"></i>
+      <span>UI / UX</span><i class="bi bi-asterisk"></i>
+      <span>محتوى بالذكاء الاصطناعي</span><i class="bi bi-asterisk"></i>
+      <span>تصوير سينمائي</span><i class="bi bi-asterisk"></i>
+      <span>إخراج</span><i class="bi bi-asterisk"></i>
+      <!-- نسخة ثانية عشان تكمل الحركة بدون فراغ -->
+      <span>تصميم جرافيك</span><i class="bi bi-asterisk"></i>
+      <span>مونتاج</span><i class="bi bi-asterisk"></i>
+      <span>UI / UX</span><i class="bi bi-asterisk"></i>
+      <span>محتوى بالذكاء الاصطناعي</span><i class="bi bi-asterisk"></i>
+      <span>تصوير سينمائي</span><i class="bi bi-asterisk"></i>
+      <span>إخراج</span><i class="bi bi-asterisk"></i>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ===================== عنّي ===================== -->
+    <section class="section" id="about">
+      <div class="container">
+        <p class="section-tag reveal">01 / عنّي</p>
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-8">
+            <!-- الكلمات تنوّر وحدة وحدة مع التمرير -->
+            <p class="lit-text">
+              أدرس تقنية المعلومات في جامعة العرب، وتشدّني النقطة التي تلتقي فيها
+              <em>التقنية</em> <em>بالإبداع.</em>
+              أحب التصميم والمونتاج وصناعة المحتوى بالذكاء الاصطناعي، وأرى في كل مشروع
+              فرصة لأتعلم شيئًا جديدًا وأنظر للفكرة من زاوية مختلفة.
+            </p>
+            <p class="about-note reveal">ما زلت أكتشف نفسي واتجاهي، وأؤمن أن الفضول والتجربة جزء أساسي من الرحلة.</p>
+          </div>
+          <div class="col-lg-4">
+            <div class="profile-card reveal tilt">
+              <!-- لاستبدال الحرف بصورتك: ضع الصورة في مجلد images وبدّل السطر التالي بـ
+                   <img src="images/me.jpg" alt="محمد العمودي" class="avatar"> -->
+              <div class="avatar">م</div>
+              <h3>محمد العمودي</h3>
+              <p class="muted">طالب ومتدرب ومحب للتجربة</p>
+              <ul class="facts">
+                <li><i class="bi bi-mortarboard"></i> تقنية المعلومات</li>
+                <li><i class="bi bi-building"></i> جامعة العرب</li>
+                <li><i class="bi bi-briefcase"></i> متدرب حاليًا</li>
+                <li><i class="bi bi-geo-alt"></i> اليمن</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== مجالاتي ===================== -->
+    <section class="section soft" id="skills">
+      <div class="container">
+        <p class="section-tag reveal">02 / مجالاتي</p>
+        <h2 class="section-title reveal">أشياء أحب <span class="grad-text">أصنعها.</span></h2>
+        <p class="section-sub reveal">مجالات إبداعية وتقنية أتعلمها وأطبقها في كل فرصة.</p>
+
+        <div class="row g-4 mt-2">
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card reveal tilt" style="--d:0s">
+              <span class="skill-icon i-blue"><i class="bi bi-vector-pen"></i></span>
+              <h3>التصميم الجرافيكي</h3>
+              <p>أفكار بصرية وتصاميم توصل الرسالة بوضوح وتلفت النظر.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card reveal tilt" style="--d:.08s">
+              <span class="skill-icon i-violet"><i class="bi bi-film"></i></span>
+              <h3>المونتاج</h3>
+              <p>أجمع اللقطات والإيقاع والتفاصيل لأحكي قصة متماسكة.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card reveal tilt" style="--d:.16s">
+              <span class="skill-icon i-purple"><i class="bi bi-window-sidebar"></i></span>
+              <h3>تصميم UI / UX</h3>
+              <p>واجهات مرتبة وتجارب استخدام سهلة ومريحة للعين.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card featured reveal tilt" style="--d:0s">
+              <span class="skill-icon i-white"><i class="bi bi-stars"></i></span>
+              <h3>المحتوى بالذكاء الاصطناعي</h3>
+              <p>أستخدم أدوات الذكاء الاصطناعي لتطوير الأفكار وصناعة محتوى رقمي جذاب.</p>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card reveal tilt" style="--d:.08s">
+              <span class="skill-icon i-blue"><i class="bi bi-camera-reels"></i></span>
+              <h3>التصوير السينمائي</h3>
+              <p>ألتقط اللحظة بزوايا وإضاءة تعطيها إحساس الفيلم.</p>
+              <span class="chip">هواية</span>
+            </article>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <article class="skill-card reveal tilt" style="--d:.16s">
+              <span class="skill-icon i-violet"><i class="bi bi-camera"></i></span>
+              <h3>الإخراج</h3>
+              <p>أخطط للمشهد من الفكرة الأولى إلى اللقطة الأخيرة.</p>
+              <span class="chip">هواية</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== أدواتي ===================== -->
+    <section class="section dots" id="tools">
+      <div class="container">
+        <p class="section-tag reveal">03 / أدواتي</p>
+        <h2 class="section-title reveal">البرامج اللي <span class="grad-text">أشتغل عليها.</span></h2>
+
+        <div class="tools-grid mt-4">
+          <div class="tool reveal" style="--d:0s; --r:-3deg">
+            <span class="app-icon" style="--app-bg:#001E36; --fg:#31A8FF">Ps</span>
+            <strong>Photoshop</strong><small>تعديل الصور</small>
+          </div>
+          <div class="tool reveal" style="--d:.06s; --r:2deg">
+            <span class="app-icon" style="--app-bg:#330000; --fg:#FF9A00">Ai</span>
+            <strong>Illustrator</strong><small>التصميم المتجهي</small>
+          </div>
+          <div class="tool reveal" style="--d:.12s; --r:-2deg">
+            <span class="app-icon" style="--app-bg:#00005B; --fg:#9999FF">Pr</span>
+            <strong>Premiere Pro</strong><small>المونتاج</small>
+          </div>
+          <div class="tool reveal" style="--d:.18s; --r:3deg">
+            <span class="app-icon" style="--app-bg:#00005B; --fg:#D291FF">Ae</span>
+            <strong>After Effects</strong><small>الموشن جرافيك</small>
+          </div>
+          <div class="tool reveal" style="--d:.24s; --r:-2deg">
+            <span class="app-icon" style="--app-bg:#1E1E1E">
+              <svg viewBox="0 0 38 57" width="20" height="30" aria-hidden="true">
+                <path fill="#1ABCFE" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z"/>
+                <path fill="#0ACF83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z"/>
+                <path fill="#FF7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z"/>
+                <path fill="#F24E1E" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z"/>
+                <path fill="#A259FF" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z"/>
+              </svg>
+            </span>
+            <strong>Figma</strong><small>تصميم الواجهات</small>
+          </div>
+          <div class="tool reveal" style="--d:.3s; --r:2deg">
+            <span class="app-icon" style="--app-bg:#D97757">
+              <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+                <g stroke="#fff" stroke-width="3" stroke-linecap="round">
+                  <line x1="16" y1="4" x2="16" y2="28"/>
+                  <line x1="16" y1="4" x2="16" y2="28" transform="rotate(30 16 16)"/>
+                  <line x1="16" y1="4" x2="16" y2="28" transform="rotate(60 16 16)"/>
+                  <line x1="16" y1="4" x2="16" y2="28" transform="rotate(90 16 16)"/>
+                  <line x1="16" y1="4" x2="16" y2="28" transform="rotate(120 16 16)"/>
+                  <line x1="16" y1="4" x2="16" y2="28" transform="rotate(150 16 16)"/>
+                </g>
+              </svg>
+            </span>
+            <strong>Claude</strong><small>الذكاء الاصطناعي</small>
+          </div>
+          <div class="tool reveal" style="--d:.36s; --r:-3deg">
+            <span class="app-icon" style="--app-bg:#E60023; --fg:#fff"><i class="bi bi-pinterest"></i></span>
+            <strong>Pinterest</strong><small>الإلهام والأفكار</small>
+          </div>
+          <div class="tool reveal" style="--d:.42s; --r:2deg">
+            <span class="app-icon app-icon-img"><img src="images/tools/higgsfield.png" alt="" width="64" height="64"></span>
+            <strong>Higgsfield</strong><small>فيديو بالذكاء الاصطناعي</small>
+          </div>
+        </div>
+
+        <div class="exploring reveal">
+          <span class="exploring-label"><i class="bi bi-compass"></i> أستكشف حاليًا</span>
+          <span class="chip">السرد البصري</span>
+          <span class="chip">التقنية الإبداعية</span>
+          <span class="chip">الإعلام الرقمي</span>
+          <span class="chip">تعلّم أدوات جديدة</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== أعمالي ===================== -->
+    <section class="section" id="works">
+      <div class="container">
+        <p class="section-tag reveal">04 / أعمالي</p>
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+          <h2 class="section-title reveal mb-0">مختارات <span class="grad-text">من شغلي.</span></h2>
+          <div class="filters reveal" role="group" aria-label="تصفية الأعمال">
+            <button class="filter active" data-filter="all">الكل</button>
+            <button class="filter" data-filter="design">جرافيك</button>
+            <button class="filter" data-filter="video">مونتاج</button>
+            <button class="filter" data-filter="photo">تصوير</button>
+            <button class="filter" data-filter="ai">ذكاء اصطناعي</button>
+          </div>
+        </div>
+
+        <p class="works-hint reveal"><i class="bi bi-hand-index"></i> اضغط على أي عمل لعرض تفاصيله</p>
+
+        <!--
+          لإضافة عمل: ضع الصورة في مجلد images/works ثم بدّل محتوى div.work-media بـ
+          <img src="images/works/اسم-الصورة.jpg" alt="وصف العمل">
+          وللفيديو:
+          <video src="images/works/اسم-الفيديو.mp4" muted loop playsinline autoplay></video>
+          وصف العمل اللي يطلع في النافذة المنبثقة تكتبه في data-desc على div.work-item
+        -->
+        <div class="row g-4 mt-1 works-grid">
+          <div class="col-md-6 col-lg-4 work-item" data-cat="design" data-desc="">
+            <figure class="work reveal" tabindex="0" role="button" aria-haspopup="dialog">
+              <div class="work-media"><i class="bi bi-image"></i><span>ضع تصميمك هنا</span></div>
+              <figcaption><strong>اسم العمل</strong><span class="chip">جرافيك</span></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4 work-item" data-cat="video" data-desc="">
+            <figure class="work reveal" tabindex="0" role="button" aria-haspopup="dialog" style="--d:.08s">
+              <div class="work-media"><i class="bi bi-play-circle"></i><span>ضع فيديو المونتاج هنا</span></div>
+              <figcaption><strong>اسم العمل</strong><span class="chip">مونتاج</span></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4 work-item" data-cat="photo" data-desc="">
+            <figure class="work reveal" tabindex="0" role="button" aria-haspopup="dialog" style="--d:.16s">
+              <div class="work-media"><i class="bi bi-camera"></i><span>ضع صورتك هنا</span></div>
+              <figcaption><strong>اسم العمل</strong><span class="chip">تصوير</span></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4 work-item" data-cat="ai" data-desc="">
+            <figure class="work reveal" tabindex="0" role="button" aria-haspopup="dialog">
+              <div class="work-media"><i class="bi bi-stars"></i><span>ضع عمل الذكاء الاصطناعي هنا</span></div>
+              <figcaption><strong>اسم العمل</strong><span class="chip">ذكاء اصطناعي</span></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4 work-item" data-cat="design" data-desc="">
+            <figure class="work reveal" tabindex="0" role="button" aria-haspopup="dialog" style="--d:.08s">
+              <div class="work-media"><i class="bi bi-window-sidebar"></i><span>ضع تصميم الواجهة هنا</span></div>
+              <figcaption><strong>اسم العمل</strong><span class="chip">UI / UX</span></figcaption>
+            </figure>
+          </div>
+          <div class="col-md-6 col-lg-4 work-item" data-cat="video" data-desc="">
+            <figure class="work reveal" tabindex="0" role="button" aria-haspopup="dialog" style="--d:.16s">
+              <div class="work-media"><i class="bi bi-camera-reels"></i><span>ضع لقطتك السينمائية هنا</span></div>
+              <figcaption><strong>اسم العمل</strong><span class="chip">تصوير سينمائي</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== هواياتي ===================== -->
+    <section class="section soft" id="hobbies">
+      <div class="container">
+        <p class="section-tag reveal">05 / بعيدًا عن الشاشة</p>
+        <h2 class="section-title reveal">أشياء أستمتع <span class="grad-text">بها.</span></h2>
+        <div class="row g-4 mt-2">
+          <div class="col-md-4">
+            <div class="hobby reveal tilt" style="--r:-2deg">
+              <span class="hobby-icon"><i class="bi bi-trophy"></i></span>
+              <h3>كرة القدم</h3>
+              <p>أحب حماس اللعبة وروح الفريق وطاقتها.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="hobby reveal tilt" style="--d:.08s; --r:1.5deg">
+              <span class="hobby-icon"><i class="bi bi-pencil"></i></span>
+              <h3>الرسم</h3>
+              <p>طريقتي في التعبير عن الأفكار بالخطوط والأشكال والخيال.</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="hobby reveal tilt" style="--d:.16s; --r:-1.5deg">
+              <span class="hobby-icon"><i class="bi bi-camera"></i></span>
+              <h3>التصوير</h3>
+              <p>أبحث عن التفاصيل المميزة وألتقط اللحظات من زاوية جديدة.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== دراستي ===================== -->
+    <section class="section" id="education">
+      <div class="container">
+        <p class="section-tag reveal">06 / دراستي</p>
+        <h2 class="section-title reveal">رحلتي <span class="grad-text">في التعلم.</span></h2>
+        <div class="timeline mt-4">
+          <div class="tl-item reveal">
+            <span class="tl-dot"><i class="bi bi-mortarboard"></i></span>
+            <div class="tl-body">
+              <span class="chip chip-live">أدرس حاليًا</span>
+              <h3>تقنية المعلومات</h3>
+              <p class="muted mb-0">جامعة العرب · دراستي تبني لي أساسًا تقنيًا قويًا وأنا أواصل استكشاف اهتماماتي الإبداعية.</p>
+            </div>
+          </div>
+          <div class="tl-item reveal" style="--d:.1s">
+            <span class="tl-dot"><i class="bi bi-briefcase"></i></span>
+            <div class="tl-body">
+              <span class="chip chip-live">مستمر</span>
+              <h3>التدريب</h3>
+              <p class="muted mb-0">أتدرب حاليًا وأطوّر مهاراتي بالتطبيق العملي على مشاريع حقيقية.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== تواصل ===================== -->
+    <section class="section contact dots" id="contact">
+      <div class="container">
+        <p class="section-tag reveal">07 / تواصل</p>
+        <h2 class="contact-title reveal">عندك فكرة؟<br><span class="grad-text">خلّنا نصنعها سوا.</span></h2>
+        <p class="section-sub reveal">أحب أتعلم وأتبادل الأفكار وأتعرف على ناس يحبون الإبداع والتقنية.</p>
+
+        <div class="contact-links reveal">
+          <a class="contact-card" href="https://wa.me/967774334362" target="_blank" rel="noopener">
+            <span class="c-icon c-wa"><i class="bi bi-whatsapp"></i></span>
+            <span><small>واتساب</small><strong dir="ltr">+967 774 334 362</strong></span>
+          </a>
+          <a class="contact-card" href="tel:+967774334362">
+            <span class="c-icon c-call"><i class="bi bi-telephone"></i></span>
+            <span><small>اتصال</small><strong dir="ltr">+967 774 334 362</strong></span>
+          </a>
+          <div class="contact-card">
+            <a class="c-icon c-mail" href="mailto:unimohd2024@gmail.com" aria-label="أرسل إيميل"><i class="bi bi-envelope"></i></a>
+            <a href="mailto:unimohd2024@gmail.com" class="c-text"><small>الإيميل</small><strong dir="ltr">unimohd2024@gmail.com</strong></a>
+            <button class="copy-btn" id="copyEmail" type="button" aria-label="نسخ الإيميل"><i class="bi bi-copy"></i></button>
+          </div>
+        </div>
+
+        <!-- النموذج: يتحقق من كل خانة وأنت تكتب، وبعدها يفتح برنامج الإيميل والرسالة جاهزة -->
+        <form class="contact-form reveal" id="contactForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="fName" class="form-label">الاسم <span class="req">*</span></label>
+              <input type="text" class="form-control" id="fName" placeholder="اسمك الكريم" autocomplete="name">
+              <div class="invalid-feedback" id="fNameError"></div>
+            </div>
+            <div class="col-md-6">
+              <label for="fEmail" class="form-label">الإيميل <span class="req">*</span></label>
+              <input type="email" class="form-control" id="fEmail" placeholder="name@example.com" dir="ltr" autocomplete="email">
+              <div class="invalid-feedback" id="fEmailError"></div>
+            </div>
+            <div class="col-12">
+              <label for="fSubject" class="form-label">الموضوع</label>
+              <input type="text" class="form-control" id="fSubject" placeholder="فكرة مشروع تصميم" maxlength="80">
+              <div class="invalid-feedback" id="fSubjectError"></div>
+            </div>
+            <div class="col-12">
+              <label for="fMsg" class="form-label">رسالتك <span class="req">*</span></label>
+              <textarea class="form-control" id="fMsg" rows="4" placeholder="اكتب فكرتك هنا…" maxlength="1000"></textarea>
+              <div class="d-flex justify-content-between gap-3">
+                <div class="invalid-feedback d-block" id="fMsgError"></div>
+                <small class="char-count" id="msgCount">0 / 1000</small>
+              </div>
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn-pill btn-grad">أرسل الرسالة <i class="bi bi-send"></i></button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== التذييل ===================== -->
+  <footer class="footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <span>© <span id="year"></span> محمد العمودي. صُنع بشغف <i class="bi bi-heart-fill grad-heart"></i></span>
+      <a href="#home" class="to-top">للأعلى <i class="bi bi-arrow-up"></i></a>
+    </div>
+  </footer>
+
+  <!-- ===================== نافذة تفاصيل العمل (Modal) ===================== -->
+  <div class="modal fade" id="workModal" tabindex="-1" aria-labelledby="workModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content work-modal">
+        <div class="modal-header">
+          <div>
+            <span class="chip" id="workModalCat"></span>
+            <h3 class="modal-title" id="workModalTitle"></h3>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body">
+          <div class="work-media modal-media" id="workModalMedia"></div>
+          <p class="modal-desc" id="workModalDesc"></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-pill btn-ghost" id="workPrev"><i class="bi bi-arrow-right"></i> السابق</button>
+          <button type="button" class="btn-pill btn-ghost" id="workNext">التالي <i class="bi bi-arrow-left"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- رسالة صغيرة بعد نسخ الإيميل -->
+  <div class="toast-msg" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- jQuery (نسخة محلية داخل المشروع تشتغل بدون إنترنت) ثم Bootstrap ثم سكربت الموقع -->
+  <script src="js/jquery-3.7.1.min.js"></script>
+  <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
