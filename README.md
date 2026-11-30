@@ -4,6 +4,8 @@
 
 A single-page personal portfolio built for the Frontend Practical final project.
 
+**رابط الموقع:** https://im6d1.github.io/mohammed-alamoudi-portfolio/
+
 ## الميزات
 
 - **تصفية الأعمال حسب التخصص** (جرافيك، مونتاج، تصوير، ذكاء اصطناعي) بحركة ظهور واختفاء.
